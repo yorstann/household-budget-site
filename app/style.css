@@ -1,0 +1,401 @@
+/* style.css — warm cream & terracotta for Anggaran Rumah Tangga.
+   One palette, one type stack (system fonts only, nothing fetched),
+   cards on a cream page, a dark card for the money left over. */
+
+:root {
+  --cream: #f6f1e7;
+  --cream-2: #efe7d6;
+  --card: #fffdf8;
+  --ink: #2b2118;
+  --muted: #8a7a68;
+  --line: #e8ddc9;
+  --terra: #c96a3b;
+  --terra-dark: #a8542c;
+  --green: #4a7a4a;
+  --amber: #e0a030;
+  --red: #c0392b;
+  --dark-card: #241a12;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(43, 33, 24, 0.08), 0 4px 14px rgba(43, 33, 24, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+h2 { font-size: 16px; }
+p { margin: 0; }
+a { color: var(--terra); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; cursor: pointer; }
+
+/* --- Header ---------------------------------------------------------- */
+.topbar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  background: var(--terra); color: #fff;
+  font-weight: 800; font-size: 17px;
+  border-radius: 12px;
+  flex: none;
+}
+.brand h1 { font-size: 24px; letter-spacing: -0.01em; }
+.brand p { color: var(--muted); font-size: 13px; margin-top: 1px; }
+
+.month-picker {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+}
+.month-picker button {
+  width: 30px; height: 30px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  border-radius: 8px;
+  font-size: 18px; line-height: 1;
+  color: var(--ink);
+}
+.month-picker button:disabled { opacity: 0.35; cursor: default; }
+.month-label { text-align: center; min-width: 150px; }
+.month-label strong { display: block; font-size: 14px; }
+.month-label span { display: block; font-size: 11px; color: var(--muted); }
+
+/* --- Tabs ------------------------------------------------------------ */
+.tabs {
+  max-width: 1280px;
+  margin: 14px auto 0;
+  padding: 0 24px;
+  display: flex; gap: 8px;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.tab:hover { text-decoration: none; border-color: var(--terra); }
+.tab.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* --- Layout ---------------------------------------------------------- */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px 8px;
+}
+.view { display: none; }
+.view.is-active { display: block; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.card-head a { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.card-note { font-size: 12.5px; color: var(--muted); }
+
+/* --- Summary row ----------------------------------------------------- */
+.summary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.summary-card { padding: 16px 18px 14px; }
+.summary-card .label {
+  font-size: 11.5px; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted); font-weight: 700;
+}
+.summary-card .amount { font-size: 27px; font-weight: 800; margin: 3px 0 1px; letter-spacing: -0.01em; }
+.summary-card .sub { font-size: 12.5px; color: var(--muted); }
+.summary-card.dark {
+  background: var(--dark-card);
+  color: #fdf6ea;
+  border-color: var(--dark-card);
+}
+.summary-card.dark .label { color: #cbb89e; }
+.summary-card.dark .amount { color: #f2c98f; }
+.summary-card.dark .sub { color: #cbb89e; }
+
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* --- Donut & legend -------------------------------------------------- */
+.donut { width: 100%; height: 190px; display: block; }
+#donutMini { height: 165px; }
+.donut-big { height: 270px; }
+.trend { width: 100%; height: 270px; display: block; }
+.legend { list-style: none; margin: 10px 0 0; padding: 0; }
+.legend-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 18px;
+}
+.legend li {
+  display: flex; align-items: baseline; gap: 7px;
+  font-size: 13px;
+}
+.legend .swatch {
+  width: 9px; height: 9px; border-radius: 3px;
+  flex: none; align-self: center;
+}
+.legend .lname { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.legend .lval { font-weight: 700; white-space: nowrap; }
+.legend .lpct { color: var(--muted); }
+
+.chart-legend {
+  display: flex; gap: 18px; justify-content: center;
+  font-size: 13px; margin-top: 6px;
+}
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot-green { background: var(--green); }
+.dot-orange { background: var(--terra); }
+.insight {
+  margin: 12px 0 0;
+  background: #fbf3df;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #5c4a33;
+}
+
+/* --- Goals ------------------------------------------------------------ */
+.goals { display: flex; flex-direction: column; gap: 14px; }
+.goal-head {
+  display: flex; justify-content: space-between; gap: 4px 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px; margin-bottom: 6px;
+}
+.goal-head .gname { font-weight: 700; }
+.goal-head .gname small { font-weight: 400; color: var(--muted); }
+.goal-head .gamount { font-weight: 700; white-space: nowrap; }
+.goal-head .gamount small { font-weight: 400; color: var(--muted); }
+.bar {
+  height: 8px; background: var(--cream-2);
+  border-radius: 999px; overflow: hidden;
+}
+.bar > i {
+  display: block; height: 100%;
+  background: var(--green);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.goal-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12.5px; color: var(--muted); margin-top: 5px;
+}
+.btn-add {
+  border: 1px solid var(--terra);
+  background: #fff;
+  color: var(--terra-dark);
+  font-weight: 700; font-size: 12px;
+  padding: 3px 10px; border-radius: 999px;
+}
+.btn-add:hover { background: var(--terra); color: #fff; }
+.goal-deposit {
+  display: flex; gap: 6px; margin-top: 6px;
+}
+.goal-deposit input {
+  flex: 1; min-width: 0;
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 8px; font: inherit; font-size: 13px;
+}
+.goal-deposit button {
+  border: none; background: var(--terra); color: #fff;
+  font-weight: 700; font-size: 12.5px;
+  padding: 6px 12px; border-radius: 8px;
+}
+.goals-full { gap: 12px; }
+.goals-card { margin-top: 14px; }
+
+/* --- Transactions ----------------------------------------------------- */
+.txn-list { list-style: none; margin: 0; padding: 0; }
+.txn-list li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid #f0e8d8;
+}
+.txn-list li:first-child { border-top: none; }
+.txn-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.txn-main { flex: 1; min-width: 0; }
+.txn-desc { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.txn-meta { font-size: 12px; color: var(--muted); }
+.txn-amount { font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.txn-amount.in { color: var(--green); }
+.txn-del {
+  border: none; background: none;
+  color: var(--muted); font-size: 16px; line-height: 1;
+  padding: 2px 4px;
+}
+.txn-del:hover { color: var(--red); }
+.txn-empty { color: var(--muted); font-size: 13.5px; padding: 12px 0; }
+
+/* --- Budget cards ----------------------------------------------------- */
+.budget-total {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px 20px;
+  margin-bottom: 14px;
+}
+.budget-total-cell span {
+  display: block; font-size: 11.5px; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--muted); font-weight: 700;
+}
+.budget-total-cell strong { font-size: 24px; }
+.budget-total-bar { grid-column: 1 / -1; height: 10px; }
+.budget-total-bar > i { background: var(--terra); }
+
+.budget-card { padding: 14px 16px; }
+.budget-card .b-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 4px;
+}
+.budget-card .b-name { font-weight: 700; font-size: 14.5px; display: flex; gap: 8px; align-items: center; }
+.budget-card .b-name .swatch { width: 10px; height: 10px; border-radius: 3px; }
+.b-edit {
+  border: none; background: none; color: var(--muted);
+  font-size: 12px; text-decoration: underline; padding: 0;
+}
+.b-edit:hover { color: var(--terra); }
+.b-figures { font-size: 13.5px; margin: 2px 0 8px; }
+.b-figures strong { font-size: 14.5px; }
+.b-figures span { color: var(--muted); }
+.b-status { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.b-status.over { color: var(--red); font-weight: 700; }
+.b-status .pct { font-weight: 700; color: var(--ink); }
+.budget-card.over { border-color: #e8b4ac; }
+.budget-card.over .bar > i { background: var(--red); }
+.budget-card.warn .bar > i { background: var(--amber); }
+.budget-card.ok .bar > i { background: var(--green); }
+.b-limit-edit { display: flex; gap: 6px; margin-top: 8px; }
+.b-limit-edit input {
+  flex: 1; min-width: 0;
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 5px 8px; font: inherit; font-size: 13px;
+}
+.b-limit-edit button {
+  border: none; background: var(--ink); color: #fff;
+  font-weight: 700; font-size: 12px;
+  padding: 5px 10px; border-radius: 8px;
+}
+
+/* --- Transaction form ------------------------------------------------- */
+.grid-txns { display: grid; grid-template-columns: 340px 1fr; gap: 14px; align-items: start; }
+#addForm label {
+  display: block; font-size: 13px; font-weight: 600;
+  margin-bottom: 10px;
+}
+#addForm input[type="text"],
+#addForm input[type="number"],
+#addForm select {
+  display: block; width: 100%;
+  margin-top: 4px;
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font: inherit; font-size: 14px;
+  background: #fff;
+}
+.type-pick { border: none; padding: 0; margin: 0 0 12px; }
+.type-pick legend { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.radio { display: inline-flex !important; align-items: center; gap: 6px; margin: 0 16px 0 0 !important; font-weight: 400 !important; }
+.btn-primary {
+  width: 100%;
+  border: none; background: var(--terra); color: #fff;
+  font-weight: 700; font-size: 14px;
+  padding: 10px; border-radius: 10px;
+}
+.btn-primary:hover { background: var(--terra-dark); }
+.form-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.btn-ghost {
+  border: 1px solid var(--line); background: #fff;
+  font-size: 12.5px; font-weight: 600;
+  padding: 5px 10px; border-radius: 8px;
+}
+.btn-ghost:hover { border-color: var(--red); color: var(--red); }
+.filter-row {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 10px; margin-bottom: 6px; flex-wrap: wrap;
+}
+.filter-row label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.filter-row select {
+  margin-left: 6px;
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 5px 8px; font: inherit; font-size: 13px; background: #fff;
+}
+
+/* --- Footer ----------------------------------------------------------- */
+.foot {
+  max-width: 1280px;
+  margin: 18px auto 0;
+  padding: 0 24px 22px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* --- Staged screenshot views ------------------------------------------ */
+/* ?shot=phone renders a compact summary that fits 390x844 whole. */
+body.shot-phone .goal-extra,
+body.shot-phone .txn-extra { display: none; }
+/* The staged phone shot shows the summary, donut and goals; the recent
+   transactions already appear on the cover shot. */
+body.shot-phone #view-summary .grid-3 > .card:last-child { display: none; }
+
+/* --- Phone layout ----------------------------------------------------- */
+@media (max-width: 760px) {
+  body { font-size: 14px; }
+  .topbar { padding: 14px 14px 0; }
+  .brand h1 { font-size: 19px; }
+  .logo { width: 38px; height: 38px; font-size: 14px; border-radius: 10px; }
+  .month-picker { width: 100%; justify-content: space-between; }
+  .tabs { padding: 0 14px; margin-top: 10px; }
+  .tab { padding: 6px 12px; font-size: 12.5px; }
+  main { padding: 12px 14px 4px; }
+  .summary-row { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .summary-card { padding: 10px 10px 9px; }
+  .summary-card .label { font-size: 9.5px; letter-spacing: 0.04em; }
+  .summary-card .amount { font-size: 15px; }
+  .summary-card .sub { display: none; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .grid-txns { grid-template-columns: 1fr; }
+  .donut { height: 170px; }
+  .donut-big, .trend { height: 240px; }
+  .legend li { font-size: 12px; }
+  .legend-2col { gap: 4px 10px; }
+  .legend .lpct { display: none; }
+  .budget-total { grid-template-columns: 1fr 1fr; }
+  .budget-total-cell strong { font-size: 19px; }
+  .foot { padding: 0 14px 18px; }
+}

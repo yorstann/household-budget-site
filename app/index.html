@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anggaran Rumah Tangga — Keluarga Raiyulistian</title>
+<meta name="description" content="Perencana anggaran rumah tangga Keluarga Raiyulistian: pemasukan, pengeluaran per kategori, target tabungan, dan transaksi — semua dalam Rupiah, semua tersimpan di perangkat Anda.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">Rp</span>
+    <div class="brand-text">
+      <h1>Anggaran Rumah Tangga</h1>
+      <p>Keluarga Raiyulistian &middot; Banjar, Jawa Barat</p>
+    </div>
+  </div>
+  <div class="month-picker" role="group" aria-label="Pilih bulan">
+    <button id="prevMonth" type="button" aria-label="Bulan sebelumnya">&lsaquo;</button>
+    <div class="month-label">
+      <strong id="monthName">November 2026</strong>
+      <span id="monthSub">Bulan ke-6 &middot; 6 bulan terakhir</span>
+    </div>
+    <button id="nextMonth" type="button" aria-label="Bulan berikutnya">&rsaquo;</button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Bagian situs">
+  <a href="#/" data-view="summary" class="tab is-active">Ringkasan</a>
+  <a href="#/grafik" data-view="charts" class="tab">Grafik</a>
+  <a href="#/anggaran" data-view="budget" class="tab">Anggaran</a>
+  <a href="#/transaksi" data-view="txns" class="tab">Transaksi</a>
+</nav>
+
+<main>
+  <!-- Ringkasan: the dashboard. -->
+  <section id="view-summary" class="view is-active" aria-label="Ringkasan">
+    <div class="summary-row" id="summaryRow"></div>
+    <div class="grid-3">
+      <article class="card" aria-label="Pengeluaran per kategori">
+        <div class="card-head">
+          <h2>Pengeluaran per Kategori</h2>
+          <a href="#/grafik">Lihat grafik &rsaquo;</a>
+        </div>
+        <canvas id="donutMini" class="donut" width="300" height="165" aria-label="Diagram donat pengeluaran per kategori"></canvas>
+        <ul class="legend" id="legendMini"></ul>
+      </article>
+      <article class="card" aria-label="Target tabungan">
+        <div class="card-head">
+          <h2>Target Tabungan</h2>
+          <a href="#/anggaran">Kelola &rsaquo;</a>
+        </div>
+        <div id="goalsMini" class="goals"></div>
+      </article>
+      <article class="card" aria-label="Transaksi terakhir">
+        <div class="card-head">
+          <h2>Transaksi Terakhir</h2>
+          <a href="#/transaksi">Semua &rsaquo;</a>
+        </div>
+        <ul class="txn-list" id="recentTxns"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Grafik: the two charts, large. -->
+  <section id="view-charts" class="view" aria-label="Grafik">
+    <div class="grid-2">
+      <article class="card" aria-label="Donat pengeluaran">
+        <div class="card-head">
+          <h2>Donat Pengeluaran</h2>
+          <span class="card-note" id="donutMonth">November 2026</span>
+        </div>
+        <canvas id="donutBig" class="donut donut-big" width="520" height="270" aria-label="Diagram donat pengeluaran per kategori"></canvas>
+        <ul class="legend legend-2col" id="legendBig"></ul>
+      </article>
+      <article class="card" aria-label="Tren 6 bulan">
+        <div class="card-head">
+          <h2>Tren 6 Bulan</h2>
+          <span class="card-note">Pemasukan vs pengeluaran</span>
+        </div>
+        <canvas id="trendChart" class="trend" width="520" height="270" aria-label="Grafik garis pemasukan dan pengeluaran enam bulan terakhir"></canvas>
+        <div class="chart-legend">
+          <span><i class="dot dot-green"></i>Pemasukan</span>
+          <span><i class="dot dot-orange"></i>Pengeluaran</span>
+        </div>
+        <p class="insight" id="trendInsight"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Anggaran: editable limits + savings goals. -->
+  <section id="view-budget" class="view" aria-label="Anggaran">
+    <div class="card budget-total">
+      <div class="budget-total-cell">
+        <span>Total anggaran bulan ini</span>
+        <strong id="totalLimit">Rp10.000.000</strong>
+      </div>
+      <div class="budget-total-cell">
+        <span>Terpakai</span>
+        <strong id="totalSpent">Rp8.723.500</strong>
+      </div>
+      <div class="budget-total-cell">
+        <span>Sisa</span>
+        <strong id="totalLeft">Rp1.276.500</strong>
+      </div>
+      <div class="bar budget-total-bar"><i id="totalBar"></i></div>
+    </div>
+    <div class="grid-4" id="budgetGrid"></div>
+    <article class="card goals-card" aria-label="Target tabungan">
+      <div class="card-head">
+        <h2>Target Tabungan</h2>
+        <span class="card-note">Klik + Tambah untuk menabung</span>
+      </div>
+      <div id="goalsFull" class="goals goals-full"></div>
+    </article>
+  </section>
+
+  <!-- Transaksi: add form + filterable list. -->
+  <section id="view-txns" class="view" aria-label="Transaksi">
+    <div class="grid-txns">
+      <article class="card" aria-label="Tambah transaksi">
+        <h2>Tambah Transaksi</h2>
+        <form id="addForm">
+          <label>Deskripsi
+            <input id="fDesc" type="text" required maxlength="60" placeholder="cth: Belanja pasar pagi">
+          </label>
+          <label>Kategori
+            <select id="fCat"></select>
+          </label>
+          <label>Jumlah (Rp)
+            <input id="fAmount" type="number" required min="500" step="500" placeholder="50000">
+          </label>
+          <label>Tanggal
+            <input id="fDay" type="number" required min="1" max="31" value="26">
+          </label>
+          <fieldset class="type-pick">
+            <legend>Jenis</legend>
+            <label class="radio"><input type="radio" name="fType" value="out" checked> Pengeluaran</label>
+            <label class="radio"><input type="radio" name="fType" value="in"> Pemasukan</label>
+          </fieldset>
+          <button class="btn-primary" type="submit">Simpan transaksi</button>
+          <p class="form-note" id="formNote">Tersimpan di perangkat ini dan langsung mengubah semua total &amp; grafik.</p>
+        </form>
+      </article>
+      <article class="card" aria-label="Daftar transaksi">
+        <div class="card-head">
+          <h2>Semua Transaksi</h2>
+          <span class="card-note" id="txnCount"></span>
+        </div>
+        <div class="filter-row">
+          <label>Filter kategori
+            <select id="txnFilter"></select>
+          </label>
+          <button class="btn-ghost" id="resetData" type="button">Reset ke data contoh</button>
+        </div>
+        <ul class="txn-list txn-list-full" id="txnList"></ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Anggaran Rumah Tangga &middot; Keluarga Raiyulistian, Banjar, Jawa Barat &middot; Data contoh tersimpan lokal di peramban Anda — tidak ada data yang dikirim ke mana pun.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
