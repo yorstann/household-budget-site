@@ -9,6 +9,9 @@
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Inside it /output is a mount, so the program clears what is inside the
+// output directory instead of removing the directory itself (removing a
+// mount point fails with EBUSY and the graded run exits 1).
 //
 // The program also refuses to hand in a broken entry: it checks the
 // screenshots against the gate's limits first, then rebuilds the dossier
@@ -93,8 +96,12 @@ function main() {
   if (appStats.files > 993) fail(`app/ holds ${appStats.files} files, over the 993 cap`);
   if (appStats.bytes > 16777216) fail(`app/ is ${appStats.bytes} bytes, over the 16 MiB cap`);
 
-  rmSync(out, { recursive: true, force: true });
+  // /output is a mount in the grader's container, so the directory itself
+  // cannot be removed — clear only what is inside it, then copy in fresh.
   mkdirSync(out, { recursive: true });
+  for (const name of readdirSync(out)) {
+    rmSync(join(out, name), { recursive: true, force: true });
+  }
   cpSync(appDir, join(out, 'app'), { recursive: true });
   mkdirSync(join(out, 'screenshots'), { recursive: true });
   cpSync(shotsDir, join(out, 'screenshots'), { recursive: true });
